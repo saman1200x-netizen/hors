@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Calculator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .btn-calc {
+            transition: all 0.1s ease;
+        }
+        .btn-calc:active {
+            transform: scale(0.95);
+        }
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-sm">
+   <div data-template-id="calc-container" class="canva-card rounded-3xl shadow-2xl overflow-hidden"><!-- Display -->
+    <div class="p-6 pb-4">
+     <h1 data-template-id="calc-title" class="canva-text text-sm mb-2 opacity-70"></h1>
+     <div id="expression" class="text-right text-sm opacity-60 h-5 overflow-hidden" dir="ltr"></div>
+     <div id="display" class="text-right text-4xl font-bold mt-1 min-h-[48px] overflow-hidden" dir="ltr">
+      0
+     </div>
+    </div><!-- Advanced Toggle -->
+    <div class="px-4 pb-2"><button data-template-id="advanced-toggle" class="canva-button btn-calc w-full py-2 rounded-xl text-sm font-medium" onclick="toggleAdvanced()"></button>
+    </div><!-- Advanced Panel -->
+    <div id="advanced-panel" class="hidden px-4 pb-2">
+     <div class="grid grid-cols-4 gap-2"><button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputFunc('Math.sin(')">sin</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputFunc('Math.cos(')">cos</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputFunc('Math.tan(')">tan</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputFunc('Math.sqrt(')">√</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputFunc('Math.log10(')">log</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputFunc('Math.log(')">ln</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputVal('Math.PI')">π</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputVal('Math.E')">e</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputVal('**')">xⁿ</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputVal('(')">(</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputVal(')')">)</button> <button class="btn-calc py-2 rounded-xl text-sm font-medium bg-violet-100 text-violet-800" onclick="inputVal('%')">%</button>
+     </div>
+    </div><!-- Basic Pad -->
+    <div class="p-4 grid grid-cols-4 gap-2"><button class="btn-calc py-3 rounded-xl font-medium bg-red-100 text-red-700" onclick="clearAll()">C</button> <button class="btn-calc py-3 rounded-xl font-medium bg-gray-200 text-gray-700" onclick="backspace()">⌫</button> <button class="btn-calc py-3 rounded-xl font-medium bg-gray-200 text-gray-700" onclick="inputVal('/')">÷</button> <button class="btn-calc py-3 rounded-xl font-medium bg-gray-200 text-gray-700" onclick="inputVal('*')">×</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('7')">7</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('8')">8</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('9')">9</button> <button class="btn-calc py-3 rounded-xl font-medium bg-gray-200 text-gray-700" onclick="inputVal('-')">−</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('4')">4</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('5')">5</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('6')">6</button> <button class="btn-calc py-3 rounded-xl font-medium bg-gray-200 text-gray-700" onclick="inputVal('+')">+</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('1')">1</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('2')">2</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('3')">3</button> <button data-template-id="equals-btn" class="canva-button btn-calc py-3 rounded-xl font-bold row-span-2" style="grid-row: span 2;" onclick="calculate()">=</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900 col-span-2" onclick="inputVal('0')">0</button> <button class="btn-calc py-3 rounded-xl font-medium bg-white text-gray-900" onclick="inputVal('.')">.</button>
+    </div>
+   </div>
+  </main>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+        let expression = '';
+        let justEvaluated = false;
+
+        function updateDisplay() {
+            const displayEl = document.getElementById('display');
+            const exprEl = document.getElementById('expression');
+            const readable = expression
+                .replace(/\*/g, '×').replace(/\//g, '÷')
+                .replace(/Math\.sin\(/g, 'sin(').replace(/Math\.cos\(/g, 'cos(')
+                .replace(/Math\.tan\(/g, 'tan(').replace(/Math\.sqrt\(/g, '√(')
+                .replace(/Math\.log10\(/g, 'log(').replace(/Math\.log\(/g, 'ln(')
+                .replace(/Math\.PI/g, 'π').replace(/Math\.E/g, 'e')
+                .replace(/\*\*/g, '^');
+            displayEl.textContent = readable || '0';
+        }
+
+        function inputVal(v) {
+            if (justEvaluated && /[0-9.]/.test(v)) { expression = ''; justEvaluated = false; }
+            else { justEvaluated = false; }
+            expression += v;
+            updateDisplay();
+        }
+
+        function inputFunc(f) {
+            if (justEvaluated) { expression = ''; justEvaluated = false; }
+            expression += f;
+            updateDisplay();
+        }
+
+        function clearAll() { expression = ''; justEvaluated = false; updateDisplay(); }
+
+        function backspace() {
+            expression = expression.slice(0, -1);
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                const result = Function('"use strict"; return (' + expression + ')')();
+                document.getElementById('expression').textContent = expression.replace(/\*/g,'×').replace(/\//g,'÷').replace(/Math\.PI/g,'π').replace(/Math\.E/g,'e').replace(/\*\*/g,'^');
+                expression = String(Math.round(result * 1e10) / 1e10);
+                justEvaluated = true;
+                updateDisplay();
+            } catch(e) {
+                document.getElementById('display').textContent = 'خطا';
+                expression = '';
+            }
+        }
+
+        function toggleAdvanced() {
+            document.getElementById('advanced-panel').classList.toggle('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (/[0-9.+\-*/%()]/.test(e.key)) { e.preventDefault(); inputVal(e.key); }
+            else if (e.key === 'Enter') { e.preventDefault(); calculate(); }
+            else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
+            else if (e.key === 'Escape') { e.preventDefault(); clearAll(); }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a12fc2d060151348',t:'MTc4MjY4MTg5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
